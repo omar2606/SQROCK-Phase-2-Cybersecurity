@@ -1,0 +1,13 @@
+The Python SQL injection detection script was executed against a set of mock HTTP
+access logs containing both normal requests and requests with SQL injection signatures,
+The logs were first URL-decoded using Python's unquote() function,
+allowing encoded SQL injection payloads to be inspected. 
+The detection function then compared 
+each log entry against the defined SQLi regular-expression patterns.
+
+The execution successfully identified the SQL injection attempts 
+and generated [ALERT] Possible SQL Injection messages for the corresponding log entries,
+while legitimate requests were marked [OK].
+This demonstrates that the implemented log inspection
+mechanism can identify the SQL injection patterns present in the provided test logs.
+

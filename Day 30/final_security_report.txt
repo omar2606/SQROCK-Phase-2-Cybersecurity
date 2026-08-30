@@ -1,0 +1,98 @@
+======================================================================
+SQROCK INTERNSHIP - FINAL SECURITY REPORT
+DAY 30: AUTOMATED WEB VULNERABILITY SCANNER
+======================================================================
+
+Target: http://127.0.0.1:5000
+Scan Time: 2026-08-30T17:06:45.016477
+
+SCAN MODULES EXECUTED
+----------------------------------------------------------------------
+[+] Day 17 - Local Port Scanner
+[+] Day 18 - SQL Injection Detection
+[+] Day 21 - XSS Payload Sanitization
+
+
+DETAILED SCAN OUTPUT
+======================================================================
+
+
+======================================================================
+Day 17 - Local Port Scanner
+======================================================================
+Scanning ports of 127.0.0.1 
+[+] OPEN: 135
+[+] OPEN: 445
+[+] OPEN: 5040
+[+] OPEN: 7680
+
+======================================================================
+Day 18 - SQL Injection Detection
+======================================================================
+[OK] 192.168.1.45 - "GET /profile?id=5 HTTP/1.1" 200
+[ALERT] Possible SQL Injection: 10.0.4.12 - "POST /auth/login?user=admin%27%20OR%20%271%27%3D%271 HTTP/1.1" 401
+[ALERT] Possible SQL Injection: 172.16.5.9 - "GET /search?q=UNION%20SELECT%20%2A%20FROM%20users HTTP/1.1" 500
+[ALERT] Possible SQL Injection: 192.168.1.88 - "GET /products?id=1%27%20OR%20%271%27%3D%271 HTTP/1.1" 200
+[ALERT] Possible SQL Injection: 10.10.2.15 - "GET /login?username=admin%27--%20 HTTP/1.1" 401
+[ALERT] Possible SQL Injection: 172.16.8.21 - "GET /user?id=5%27%20OR%20%271%27%3D%271%27-- HTTP/1.1" 500
+[OK] 192.168.1.50 - "GET /home HTTP/1.1" 200
+[OK] 192.168.1.51 - "GET /products?id=12 HTTP/1.1" 200
+[OK] 192.168.1.52 - "POST /auth/login HTTP/1.1" 200
+[ALERT] Possible SQL Injection: 10.0.4.25 - "GET /api/user?id=7%27%20UNION%20SELECT%20username%2Cpassword%20FROM%20users-- HTTP/1.1" 500
+[ALERT] Possible SQL Injection: 10.0.4.26 - "GET /search?q=%27%20OR%20@@version%20LIKE%20%27%25 HTTP/1.1" 500
+[OK] 192.168.1.60 - "GET /does-not-exist HTTP/1.1" 404
+
+======================================================================
+Day 21 - XSS Payload Sanitization
+======================================================================
+Raw Input: <script>alert(1)</script>
+Neutralized: &lt;[PROHIBITED TOKEN]&gt;alert(1)&lt;/[PROHIBITED TOKEN]&gt;
+[PASS] Payload was modified/neutralized.
+------------------------------------------------------------
+Raw Input: <SCRIPT>alert(1)</SCRIPT>
+Neutralized: &lt;[PROHIBITED TOKEN]&gt;alert(1)&lt;/[PROHIBITED TOKEN]&gt;
+[PASS] Payload was modified/neutralized.
+------------------------------------------------------------
+Raw Input: <img src=x onerror=alert(1)>
+Neutralized: &lt;img src=x [PROHIBITED TOKEN]=alert(1)&gt;
+[PASS] Payload was modified/neutralized.
+------------------------------------------------------------
+Raw Input: <body onload=alert(1)>
+Neutralized: &lt;body [PROHIBITED TOKEN]=alert(1)&gt;
+[PASS] Payload was modified/neutralized.
+------------------------------------------------------------
+Raw Input: <script>document.cookie</script>
+Neutralized: &lt;[PROHIBITED TOKEN]&gt;document.cookie&lt;/[PROHIBITED TOKEN]&gt;
+[PASS] Payload was modified/neutralized.
+------------------------------------------------------------
+Raw Input: <div onerror='alert(1)'>Test</div>
+Neutralized: &lt;div [PROHIBITED TOKEN]=&#x27;alert(1)&#x27;&gt;Test&lt;/div&gt;
+[PASS] Payload was modified/neutralized.
+------------------------------------------------------------
+Raw Input: <ScRiPt>alert(1)</ScRiPt>
+Neutralized: &lt;[PROHIBITED TOKEN]&gt;alert(1)&lt;/[PROHIBITED TOKEN]&gt;
+[PASS] Payload was modified/neutralized.
+------------------------------------------------------------
+Raw Input: <img src='x' onerror='alert(document.domain)'>
+Neutralized: &lt;img src=&#x27;x&#x27; [PROHIBITED TOKEN]=&#x27;alert(document.domain)&#x27;&gt;
+[PASS] Payload was modified/neutralized.
+------------------------------------------------------------
+Raw Input: <script>fetch('/admin')</script>
+Neutralized: &lt;[PROHIBITED TOKEN]&gt;fetch(&#x27;/admin&#x27;)&lt;/[PROHIBITED TOKEN]&gt;
+[PASS] Payload was modified/neutralized.
+------------------------------------------------------------
+Raw Input: <svg onload=alert(1)>
+Neutralized: &lt;svg [PROHIBITED TOKEN]=alert(1)&gt;
+[PASS] Payload was modified/neutralized.
+------------------------------------------------------------
+Raw Input: awesome video, i wish i could make this
+Neutralized: awesome video, i wish i could make this
+[FAIL] Payload was unchanged.
+------------------------------------------------------------
+
+
+FINAL ASSESSMENT
+======================================================================
+The automated scanner successfully executed multiple security assessment modules covering reconnaissance, web endpoint discovery, SQL injection detection, and XSS payload analysis.
+
+The scanner is designed for authorized defensive security testing and vulnerability assessment.
